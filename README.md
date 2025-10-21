@@ -1,22 +1,20 @@
 # webprog2_beadando_ea
 
-https://laraveldaily.com/post/vs-code-extensions-laravel-php
-
-Bootstrap témák:
+**Bootstrap témák:**
 - https://themewagon.com/themes/fruitables-free/
 - https://themewagon.com/themes/organic/
 - https://themewagon.com/themes/foodmart/
 - https://themewagon.com/themes/free-bootstrap-5-html5-organic-food-website-template-foody/
 
-Választott téma weboldala:
+**Választott téma weboldala:**
 - **https://themewagon.com/themes/organic/**
 - https://templatesjungle.com/downloads/organic-fruit-and-vegetable-store-bootstrap-5-html-css-template/
 
-Lehetséges adatbázisok:
+**Lehetséges adatbázisok:**
 - 1-14-Cukrászda-3 táblás
 - 2-01-Forgalom-3 táblás
 
-Választott adatbázis:
+**Választott adatbázis:**
 - **2-01-Forgalom-3 táblás**
 
 ## Függőségek meglétének ellenőrzése (csak fejlesztés során szükséges)
@@ -83,3 +81,7 @@ $ docker compose up -d
 # Docker Compose projekt leállítása
 $ docker compose down
 ```
+
+## Egyéb jegyzetek
+
+- https://laraveldaily.com/post/vs-code-extensions-laravel-php
