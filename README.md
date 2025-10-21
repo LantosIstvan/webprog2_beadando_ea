@@ -51,14 +51,10 @@ npm start
 
 # https://laravel.com/docs/12.x/eloquent#generating-model-classes
 # https://laravel.com/docs/12.x/seeding
-php artisan make:model Category --migration --seed --controller
-php artisan make:model Product --migration --seed --controller
-php artisan make:model Sale --migration --seed --controller
+php artisan make:model Category --migration --seed
+php artisan make:model Product --migration --seed
+php artisan make:model Sale --migration --seed
 ```
-
-## `2-01-Forgalom-3 táblás` adatbázis implementálása
-
-
 
 **Docker Compose projekt futtatása:**
 

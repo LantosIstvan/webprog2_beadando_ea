@@ -11,11 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('categories', function (Blueprint $table) {
-            // $table->id();
-            // $table->timestamps();
-            $table->id();
-            $table->unsignedInteger('kat_kod')->unique();
+        Schema::create('KATEGORIA', function (Blueprint $table) {
+            $table->unsignedInteger('kat_kod')->primary()->autoIncrement();
             $table->string('kat_nev');
             $table->timestamps();
         });
@@ -26,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('categories');
+        Schema::dropIfExists('KATEGORIA');
     }
 };
