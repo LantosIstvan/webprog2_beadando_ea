@@ -4,17 +4,20 @@ https://laraveldaily.com/post/vs-code-extensions-laravel-php
 
 Bootstrap témák:
 - https://themewagon.com/themes/fruitables-free/
-- **https://themewagon.com/themes/organic/**
+- https://themewagon.com/themes/organic/
 - https://themewagon.com/themes/foodmart/
 - https://themewagon.com/themes/free-bootstrap-5-html5-organic-food-website-template-foody/
 
-Választott téma weboldala: https://templatesjungle.com/downloads/organic-fruit-and-vegetable-store-bootstrap-5-html-css-template/
+Választott téma weboldala:
+- **https://themewagon.com/themes/organic/**
+- https://templatesjungle.com/downloads/organic-fruit-and-vegetable-store-bootstrap-5-html-css-template/
 
-Lehetséges adatbázis:
+Lehetséges adatbázisok:
 - 1-14-Cukrászda-3 táblás
-- **2-01-Forgalom-3 táblás**
+- 2-01-Forgalom-3 táblás
 
-Választott adatbázis: 2-01-Forgalom-3 táblás
+Választott adatbázis:
+- **2-01-Forgalom-3 táblás**
 
 ## Függőségek meglétének ellenőrzése (csak fejlesztés során szükséges)
 
@@ -26,28 +29,33 @@ laravel --version
 
 ## Használat
 
+Használat előtt szükséges .env fájlban az adatbázis kapcsolatok beállítása.
+
+```sh
+# Futtatás
+php artisan view:cache
+npm run build
+php artisan migrate:fresh --seed
+php artisan serve
+# vagy
+npm start
+```
+
+## Projekt létrehozása során használt parancsok
+
 ```sh
 cd "C:\www-docker\webprog2_beadando_ea"
 laravel new laravel
 
 npm install
 npm outdated
-npm run build
+
 
 # https://laravel.com/docs/12.x/artisan
 php artisan --version
 php artisan list
 php artisan help migrate
-
-# .env fájlban adatbázis kapcsolatok beállítása
-
-php artisan migrate:fresh --seed
-php artisan view:cache
-
 php artisan route:list
-php artisan serve
-# vagy
-npm start
 
 # https://laravel.com/docs/12.x/eloquent#generating-model-classes
 # https://laravel.com/docs/12.x/seeding
@@ -64,14 +72,14 @@ php artisan help make:view
 php artisan make:view database
 ```
 
-**Docker Compose projekt futtatása:**
+## MySQL szerver Docker-el
+
+Implementálása nem kötelező, csupán a XAMPP használatot kerüli el.
 
 ```sh
+# Docker Compose projekt futtatása
 $ docker compose up -d
-```
 
-**Docker Compose projekt leállítása:**
-
-```sh
+# Docker Compose projekt leállítása
 $ docker compose down
 ```
