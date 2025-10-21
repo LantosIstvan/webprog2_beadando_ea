@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdatbazisController;
 use Illuminate\Support\Facades\Route;
 
 /* Route::get('/', function () {
@@ -11,7 +12,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', fn() => redirect('fooldal'));
 Route::get('/fooldal', fn() => View::make("fooldal"))->name('fooldal');
 
-Route::get('/adatbazis', fn() => redirect('fooldal'))->name('adatbazis');
+// Route::get('/adatbazis', fn() => redirect('fooldal'))->name('adatbazis');
+Route::get('/adatbazis',[AdatbazisController::class, 'index'])->name('adatbazis.index');
 Route::get('/kapcsolat', fn() => redirect('fooldal'))->name('kapcsolat');
 Route::get('/uzenetek', fn() => redirect('fooldal'))->name('uzenetek');
 Route::get('/diagram', fn() => redirect('fooldal'))->name('diagram');

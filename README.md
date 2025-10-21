@@ -54,6 +54,14 @@ npm start
 php artisan make:model Category --migration --seed
 php artisan make:model Product --migration --seed
 php artisan make:model Sale --migration --seed
+
+# https://laravel.com/docs/12.x/controllers
+php artisan help make:controller
+php artisan make:controller AdatbazisController
+php artisan make:controller CrudController --resource
+
+php artisan help make:view
+php artisan make:view database
 ```
 
 **Docker Compose projekt futtatása:**
