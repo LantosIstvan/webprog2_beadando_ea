@@ -20,10 +20,14 @@
 ## Függőségek meglétének ellenőrzése (csak fejlesztés során szükséges)
 
 ```sh
+node --version
+npm --version
 php --version
 composer --version
 laravel --version
 ```
+
+Hiányuk esetén szükséges mindet telepíteni és a fejlesztői környezetet kialakítani (ezen dokumentációnak nem célja ez).
 
 ## Használat
 
