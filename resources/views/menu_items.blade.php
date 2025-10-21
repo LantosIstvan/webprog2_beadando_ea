@@ -1,0 +1,25 @@
+<li class="nav-item {{ Request::is('fooldal*') ? 'active' : '' }}">
+    <a href="{{ route('fooldal') }}" class="nav-link">Főoldal</a>
+</li>
+<li class="nav-item {{ Request::is('adatbazis*') ? 'active' : '' }}">
+    <a href="{{ route('adatbazis') }}" class="nav-link">Adatbázis</a>
+</li>
+<li class="nav-item {{ Request::is('kapcsolat*') ? 'active' : '' }}">
+    <a href="{{ route('kapcsolat') }}" class="nav-link">Kapcsolat</a>
+</li>
+<li class="nav-item {{ Request::is('uzenetek*') ? 'active' : '' }}">
+    <a href="{{ route('uzenetek') }}" class="nav-link">Üzenetek</a>
+</li>
+<li class="nav-item {{ Request::is('diagram*') ? 'active' : '' }}">
+    <a href="{{ route('diagram') }}" class="nav-link">Diagram</a>
+</li>
+<li class="nav-item {{ Request::is('crud*') ? 'active' : '' }}">
+    <a href="{{ route('crud') }}" class="nav-link">CRUD</a>
+</li>
+@if (Route::has('fooldal'))
+    @auth
+        <li class="nav-item {{ Request::is('admin*') ? 'active' : '' }}">
+            <a href="{{ route('admin') }}" class="nav-link">Admin</a>
+        </li>
+    @endauth
+@endif
