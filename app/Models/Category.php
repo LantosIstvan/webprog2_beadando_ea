@@ -9,7 +9,6 @@ class Category extends Model
 {
     protected $table = 'KATEGORIA';
     protected $primaryKey = 'kat_kod';
-
     // https://laravel.com/docs/12.x/eloquent#mass-assignment
     protected $fillable = ['kat_nev'];
 

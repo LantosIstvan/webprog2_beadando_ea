@@ -18,8 +18,8 @@ class Product extends Model
     }
 
     // 1:1 a sales táblával (a forrás fájl 1 sort ad termékenként)
-    // public function sale(): HasOne
-    // {
-    //     return $this->hasOne(Sale::class, 'aru_kod', 'aru_kod');
-    // }
+    public function sale(): HasOne
+    {
+        return $this->hasOne(Sale::class, 'aru_kod', 'aru_kod');
+    }
 }

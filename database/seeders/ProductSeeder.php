@@ -13,7 +13,7 @@ class ProductSeeder extends Seeder
     public function run(): void
     {
         foreach ($this->readTsv(base_path('database/seeders/aru.txt')) as $r) {
-            // Biztonság kedvéért csak létező kat_kod esetén
+            // Csak létező kat_kod esetén
             if (!Category::where('kat_kod', (int)$r['kat_kod'])->exists()) continue;
 
             Product::updateOrCreate(
