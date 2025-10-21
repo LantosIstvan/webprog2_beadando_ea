@@ -43,6 +43,18 @@ php artisan serve
 npm start
 ```
 
+## MySQL szerver Docker-el
+
+Implementálása nem kötelező, csupán a XAMPP használatot kerüli el.
+
+```sh
+# Docker Compose projekt futtatása
+$ docker compose up -d
+
+# Docker Compose projekt leállítása
+$ docker compose down
+```
+
 ## Projekt létrehozása során használt parancsok
 
 ```sh
@@ -72,18 +84,6 @@ php artisan make:controller CrudController --resource
 
 php artisan help make:view
 php artisan make:view database
-```
-
-## MySQL szerver Docker-el
-
-Implementálása nem kötelező, csupán a XAMPP használatot kerüli el.
-
-```sh
-# Docker Compose projekt futtatása
-$ docker compose up -d
-
-# Docker Compose projekt leállítása
-$ docker compose down
 ```
 
 ## Egyéb jegyzetek

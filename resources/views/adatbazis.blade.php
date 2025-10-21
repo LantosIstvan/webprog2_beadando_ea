@@ -2,7 +2,9 @@
     <section class="my-5">
         <div class="container-lg">
             <div class="row">
-                <h1>Adatbázis menü:</h1>
+                @isset($title)
+                    <h1>{{ $title }}</h1>
+                @endisset
                 <div class="col-12 col-md-10 col-lg-8 mx-auto">
                     <div class="table-responsive">
                         <!-- https://getbootstrap.com/docs/5.3/content/tables/ -->
@@ -17,10 +19,10 @@
                                 @if(count($products) > 0)
                                     @foreach($products as $product)
                                         <tr>
-                                            <th scope="row">{{$product->kat_kod}}</th>
-                                            <td>{{$product->nev}}</td>
-                                            <td>{{$product->egyseg}}</td>
-                                            <td>{{$product->ar}}</td>
+                                            <th scope="row">{{ $product->kat_kod }}</th>
+                                            <td>{{ $product->nev }}</td>
+                                            <td>{{ $product->egyseg }}</td>
+                                            <td>{{ $product->ar }}</td>
                                         </tr>
                                     @endforeach
                                 @endif
