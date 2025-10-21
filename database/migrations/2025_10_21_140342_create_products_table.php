@@ -10,13 +10,13 @@ return new class extends Migration
     {
         Schema::create('ARU', function (Blueprint $table) {
             $table->unsignedInteger('aru_kod')->primary()->autoIncrement();
-            $table->unsignedInteger('kat_kod'); // FK a KATEGORIA.kat_kod-ra
+            $table->unsignedInteger('kat_kod');
             $table->string('nev');
             $table->string('egyseg');
             $table->integer('ar');
             $table->timestamps();
 
-            // TODO: ne lehessen törölni egy kategóriát, ha vannak hozzá tartozó termékek
+            // TODO: ne lehessen törölni egy KATEGORIA-t, ha vannak hozzá tartozó ARU-k
             $table->foreign('kat_kod')
                 ->references('kat_kod')->on('KATEGORIA')
                 ->cascadeOnDelete();
