@@ -18,7 +18,11 @@ Route::get('/fooldal', fn() => redirect()->route('home'))->name('fooldal'); */
 Route::get('/', fn() => View::make("fooldal"));
 Route::get('/fooldal', fn() => redirect('/'))->name('fooldal');
 
-Route::get('/adatbazis', [AdatbazisController::class, 'index'])->name('adatbazis.index');
+// Route::get('/adatbazis', [AdatbazisController::class, 'index'])->name('adatbazis.index');
+Route::middleware('perpage')->group(fn () =>
+    Route::get('/adatbazis', [AdatbazisController::class, 'index'])
+        ->name('adatbazis.index')
+);
 
 Route::get('/kapcsolat', fn() => redirect()->route('fooldal'))->name('kapcsolat');
 Route::get('/uzenetek', fn() => redirect()->route('fooldal'))->name('uzenetek');

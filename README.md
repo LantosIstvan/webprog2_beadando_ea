@@ -76,6 +76,9 @@ $ docker compose down
 ## Használat
 
 ```sh
+# Projekt függőségek telepítése
+composer install
+composer update
 # Node.js csomagfüggőségek telepítése
 npm install
 
@@ -113,6 +116,21 @@ php artisan make:model Sale --migration --seed
 php artisan help make:controller
 php artisan make:controller AdatbazisController
 php artisan make:controller CrudController --resource
+
+# Oldalankénti rekordok száma
+php artisan make:middleware PaginationPerPage
+# Pagination testreszabása
+php artisan vendor:publish --tag=laravel-pagination
+php artisan lang:publish
+
+# # Magyar nyelvi fordítások telepítése
+# # https://laravel.com/docs/12.x/localization
+# # composer require laravel-lang/lang --dev
+# composer require laravel-lang/common
+# php artisan lang:add hu
+# php artisan lang:update
+# # /lang direktori publikálása
+# # php artisan lang:publish
 
 php artisan help make:view
 php artisan make:view database
