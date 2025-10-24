@@ -9,8 +9,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('ARU', function (Blueprint $table) {
-            $table->unsignedInteger('aru_kod')->primary()->autoIncrement();
-            $table->unsignedInteger('kat_kod');
+            // $table->unsignedInteger('aru_kod')->primary()->autoIncrement();
+            // $table->unsignedInteger('kat_kod');
+            $table->id('aru_kod');
+            $table->integer('kat_kod');
             $table->string('nev');
             $table->string('egyseg');
             $table->integer('ar');

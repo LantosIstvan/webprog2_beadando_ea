@@ -16,7 +16,7 @@ class AdatbazisController extends Controller
     public function index(): View
     {
         $products = Product::all();
-        $title = 'Adatbázis menü:';
+        $title = 'Adatbázis menü';
         return view("adatbazis", compact('products', 'title'));
     }
 }

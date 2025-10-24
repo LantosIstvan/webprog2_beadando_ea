@@ -1,0 +1,73 @@
+<?php
+
+use App\Http\Controllers\AdatbazisController;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\View;
+use Inertia\Inertia;
+use Laravel\Fortify\Features;
+
+// Blade alapú útvonalak
+
+Route::get('/', fn() => redirect()->route('fooldal'));
+Route::get('/fooldal', fn() => View::make("fooldal"))->name('fooldal');
+
+Route::get('/adatbazis', [AdatbazisController::class, 'index'])->name('adatbazis.index');
+Route::get('/kapcsolat', fn() => redirect()->route('fooldal'))->name('kapcsolat');
+Route::get('/uzenetek', fn() => redirect()->route('fooldal'))->name('uzenetek');
+Route::get('/diagram', fn() => redirect()->route('fooldal'))->name('diagram');
+Route::get('/crud', fn() => redirect()->route('fooldal'))->name('crud');
+// Route::get('/admin', fn() => redirect()->route('fooldal'))->name('admin');
+
+// React alapú útvonalak
+
+/* Route::get('/regisztracio', function () {
+    return Inertia::render('Auth/Register');
+})->name('register')->middleware('guest');
+
+Route::get('/bejelentkezes', function () {
+    return Inertia::render('Auth/Login');
+})->name('login')->middleware('guest');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('dashboard', function () {
+        return Inertia::render('dashboard');
+    })->name('dashboard');
+
+    // Az /admin útvonal mostantól a dashboard-ra irányít át,
+    // és csak bejelentkezett felhasználók érhetik el.
+    Route::get('/admin', fn() => redirect()->route('dashboard'))->name('admin');
+
+    require __DIR__.'/settings.php';
+}); */
+
+/* Route::get('/', function () {
+    return Inertia::render('welcome', [
+        'canRegister' => Features::enabled(Features::registration()),
+    ]);
+})->name('home'); */
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('dashboard', function () {
+        return Inertia::render('dashboard');
+    })->name('dashboard');
+});
+
+require __DIR__.'/settings.php';
+
+/* use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+use Laravel\Fortify\Features;
+
+Route::get('/', function () {
+    return Inertia::render('welcome', [
+        'canRegister' => Features::enabled(Features::registration()),
+    ]);
+})->name('home');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('dashboard', function () {
+        return Inertia::render('dashboard');
+    })->name('dashboard');
+});
+
+require __DIR__.'/settings.php'; */

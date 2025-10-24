@@ -1,4 +1,4 @@
-<li class="nav-item {{ Request::is('fooldal*') ? 'active' : '' }}">
+<li class="nav-item {{ Request::is('/') || Request::is('fooldal*') ? 'active' : '' }}">
     <a href="{{ route('fooldal') }}" class="nav-link">Főoldal</a>
 </li>
 <li class="nav-item {{ Request::is('adatbazis*') ? 'active' : '' }}">
@@ -16,10 +16,12 @@
 <li class="nav-item {{ Request::is('crud*') ? 'active' : '' }}">
     <a href="{{ route('crud') }}" class="nav-link">CRUD</a>
 </li>
-@if (Route::has('fooldal'))
-    @auth
+
+{{-- Ez csak admin rangú felhasználóknak jelenik meg --}}
+@auth
+    @if (auth()->user()->is_admin == 1)
         <li class="nav-item {{ Request::is('admin*') ? 'active' : '' }}">
             <a href="{{ route('admin') }}" class="nav-link">Admin</a>
         </li>
-    @endauth
-@endif
+    @endif
+@endauth

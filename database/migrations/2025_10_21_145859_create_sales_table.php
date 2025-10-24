@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('ELADAS', function (Blueprint $table) {
             // primary() nem autoIncrement(), mert nem minden ARU-nak van mennyisége
-            $table->unsignedInteger('aru_kod')->primary();
+            // $table->unsignedInteger('aru_kod')->primary();
+            $table->integer('aru_kod')->primary();
             $table->integer('mennyiseg');
             $table->timestamps();
 

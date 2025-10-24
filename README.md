@@ -1,6 +1,6 @@
 # webprog2_beadando_ea
 
-**Bootstrap témák:**
+**Bootstrap témák, amelyből a választás született:**
 - https://themewagon.com/themes/fruitables-free/
 - https://themewagon.com/themes/organic/
 - https://themewagon.com/themes/foodmart/
@@ -10,42 +10,60 @@
 - **https://themewagon.com/themes/organic/**
 - https://templatesjungle.com/downloads/organic-fruit-and-vegetable-store-bootstrap-5-html-css-template/
 
-**Lehetséges adatbázisok:**
+**Lehetséges adatbázisok választás előtt:**
 - 1-14-Cukrászda-3 táblás
 - 2-01-Forgalom-3 táblás
 
 **Választott adatbázis:**
 - **2-01-Forgalom-3 táblás**
 
-## Függőségek meglétének ellenőrzése (csak fejlesztés során szükséges)
+## Függőségek meglétének ellenőrzése
 
 ```sh
 node --version
 npm --version
 php --version
-composer --version
-laravel --version
 ```
 
-Hiányuk esetén szükséges mindet telepíteni és a fejlesztői környezetet kialakítani (ezen dokumentációnak nem célja ez).
+Hiányuk esetén szükséges mindet telepíteni és a fejlesztői környezetet kialakítani (ezen dokumentációnak nem célja leírni ezt).
 
-## Használat
-
-Használat előtt szükséges .env fájlban az adatbázis kapcsolatok beállítása.
+A következő függőségek már nem szükségesek, csak a projekt kialakításához kellettek. Laravel+React+Auth starter projektet a saját telepítőjével hoztuk létre az előre legyártott ZIP-ek helyett:
 
 ```sh
-# Futtatás
-php artisan view:cache
-npm run build
-php artisan migrate:fresh --seed
-php artisan serve
-# vagy
-npm start
+composer --version
+laravel --version
+# Laravel globális telepítő
+composer global require laravel/installer
+# Frissítsük a Composer globális csomagjait a legfrissebb verzióra
+composer self-update
+composer global update
+composer global show
 ```
 
-## MySQL szerver Docker-el
+## Adatbázis kialakítása
 
-Implementálása nem kötelező, csupán a XAMPP használatot kerüli el.
+Használat előtt szükséges `.env` fájlban az adatbázis kapcsolatok beállítása.
+
+Fejlesztés során ajánlott az SQLite adatbázist használni:
+
+```ini
+DB_CONNECTION=sqlite
+```
+
+Majd feltöltés előtt tesztelni valódi MySQL szerverrel (pl. mellékelt Docker Compose projekt elérhetőségei):
+
+```ini
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=lanti_laravel
+DB_USERNAME=root
+DB_PASSWORD=secret
+```
+
+Feltöltéskor ezeket az adatokat kell majd a valódi adatbázis elérhetőségére cserélni.
+
+Lokálisan XAMPP MariaDB helyett lehetséges Docker használata is kényelmi szempontból, amely NETHELY.HU-hoz hasonlóan MySQL adatbázist hoz létre **(nem valószínű kompatibilitási probléma MySQL <-> MariaDB között)**:
 
 ```sh
 # Docker Compose projekt futtatása
@@ -55,15 +73,29 @@ $ docker compose up -d
 $ docker compose down
 ```
 
+## Használat
+
+```sh
+# Node.js csomagfüggőségek telepítése
+npm install
+
+# Nézetek, útvonalak szerkesztése után ajánlott nagytakarítást végezni
+php artisan optimize:clear
+
+# Futtatás
+npm run build
+php artisan migrate:fresh --seed
+php artisan serve
+# vagy mindezek helyett egyszerűen csak futtasd
+npm start
+```
+
+----
+
 ## Projekt létrehozása során használt parancsok
 
 ```sh
-cd "C:\www-docker\webprog2_beadando_ea"
-laravel new laravel
-
-npm install
-npm outdated
-
+laravel new webprog2_beadando_ea
 
 # https://laravel.com/docs/12.x/artisan
 php artisan --version

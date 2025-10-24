@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ config('app.name', 'Laravel') }}</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/bootstrap.css', 'resources/js/bootstrap.ts'], 'build-bootstrap')
 </head>
-
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
         <defs>
@@ -314,5 +312,4 @@
         @include('footer')
     </footer>
 </body>
-
 </html>
