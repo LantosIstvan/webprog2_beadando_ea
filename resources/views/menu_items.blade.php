@@ -1,5 +1,5 @@
 <li class="nav-item {{ Request::is('/') || Request::is('fooldal*') ? 'active' : '' }}">
-    <a href="{{ route('fooldal') }}" class="nav-link">Főoldal</a>
+    <a href="{{ route('fooldal.index') }}" class="nav-link">Főoldal</a>
 </li>
 <li class="nav-item {{ Request::is('adatbazis*') ? 'active' : '' }}">
     <a href="{{ route('adatbazis.index') }}" class="nav-link">Adatbázis</a>

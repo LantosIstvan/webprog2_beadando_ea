@@ -116,7 +116,7 @@ php artisan make:model Sale --migration --seed
 # https://laravel.com/docs/12.x/controllers
 php artisan help make:controller
 php artisan make:controller AdatbazisController
-php artisan make:controller CrudController --resource
+php artisan make:controller FooldalController --resource
 
 # Oldalankénti rekordok száma
 php artisan make:middleware PaginationPerPage
