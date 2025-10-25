@@ -7,7 +7,7 @@
             <h2 class="display-1 ls-1"><span class="fw-bold text-primary">Bio</span> élelmiszerek az <span class="fw-bold">ajtódhoz</span></h2>
             <p class="fs-4">Egy falat természet minden napra.</p>
             <div class="d-flex gap-3">
-                <a href="#legnepszerubb-termekek" class="btn btn-primary text-uppercase fs-6 rounded-pill px-4 py-3 mt-3">Vásárlás indítása</a>
+                <a href="#akcios-termekek" class="btn btn-primary text-uppercase fs-6 rounded-pill px-4 py-3 mt-3">Vásárlás indítása</a>
                 <a href="{{ route('kapcsolat') }}" class="btn btn-dark text-uppercase fs-6 rounded-pill px-4 py-3 mt-3">Csatlakozz most</a>
             </div>
             <div class="row my-5">
@@ -165,7 +165,7 @@
             <div class="row">
                 <div class="col-md-12">
                 <div class="section-header d-flex flex-wrap justify-content-between my-4">
-                    <h2 id="legnepszerubb-termekek" class="section-title">Legnépszerűbb termékek</h2>
+                    <h2 id="akcios-termekek" class="section-title">Akciós termékek</h2>
                     <div class="d-flex align-items-center">
                     <a href="{{ route('adatbazis.index') }}" class="btn btn-primary rounded-1">Összes termék</a>
                     </div>
@@ -197,7 +197,7 @@
                                         }
                                     }
                                 @endphp
-                                <span class="rating" aria-label="Értékelés: {{ $rating }} / 5">
+                                <span class="rating">
                                     @for ($i = 1; $i <= 5; $i++)
                                         <svg width="18" height="18" class="{{ $i <= $rating ? 'text-warning' : 'text-muted' }}">
                                             <use xlink:href="{{ $i <= $rating ? '#star-full' : '#star-empty' }}"></use>
@@ -232,6 +232,8 @@
         </div>
     </section>
 
+
+
     <section class="py-3">
         <div class="container-lg">
         <div class="row">
@@ -244,7 +246,7 @@
                     <div class="content-wrapper text-light">
                     <h3 class="banner-title text-light">Akciós termékek</h3>
                     <p>Akár 30% kedvezmény</p>
-                    <a href="{{ route('kapcsolat') }}" class="btn-link text-white">Vásárolj most</a>
+                    <a href="#akcios-termekek" class="btn-link text-white">Vásárolj most</a>
                     </div>
                 </div>
                 </div>
@@ -374,6 +376,50 @@
             </div>
         </div>
 
+        </div>
+    </section>
+
+    <section>
+        <div class="container-lg">
+        <div class="bg-secondary text-light py-5 my-5" style="background: url('images/banner-newsletter.jpg') no-repeat; background-size: cover;">
+        <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 p-3">
+            <div class="section-header">
+                <h2 class="section-title display-5 text-light">Lépjen velünk kapcsolatba</h2>
+            </div>
+            <p>Az alábbi űrlap segítségével lépjen velünk kapcsolatba itt vagy a <a href="{{ route('kapcsolat') }}" style="color:#fff;">Kapcsolat</a> oldalon.</p>
+            </div>
+            <div class="col-md-5 p-3">
+            <form>
+                @csrf
+                <div class="mb-3">
+                    <label for="name" class="form-label d-none">Név</label>
+                    <input type="text" class="form-control form-control-md rounded-0" name="name" id="name" placeholder="Név">
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label d-none">Email</label>
+                    <input type="email" class="form-control form-control-md rounded-0" name="email" id="email" placeholder="Email">
+                </div>
+                <div class="mb-3">
+                    <label for="phone" class="form-label d-none">Telefon</label>
+                    <input type="text" class="form-control form-control-md rounded-0" name="phone" id="phone" placeholder="Telefon">
+                </div>
+                <div class="mb-3">
+                    <label for="subject" class="form-label d-none">Tárgy</label>
+                    <input type="text" class="form-control form-control-md rounded-0" name="subject" id="subject" placeholder="Tárgy">
+                </div>
+                <div class="mb-3">
+                    <textarea class="form-control form-control-md rounded-0" style="height:150px;" placeholder="Üzenet"></textarea>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-md rounded-0">Küldés</button>
+                </div>
+            </form>
+            </div>
+        </div>
+        </div>
+        </div>
         </div>
     </section>
 
