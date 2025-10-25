@@ -48,7 +48,7 @@
         </div>
 
         {{-- Pagination middleware oldalválasztó --}}
-        {{-- csak akkor mutasd, ha a middleware beállította a per_page attribútumot --}}
+        {{-- csak akkor mutatja, ha a middleware beállította a per_page attribútumot --}}
         @if (request()->attributes->has('per_page'))
             <div>
                 <form method="GET" class="d-flex gap-2 align-items-center">
@@ -69,8 +69,8 @@
                         $currentPerPage = (int) $paginator->perPage();
                     @endphp
 
-                    <label for="per_page" class="form-label m-0 me-1 small text-muted">Oldalméret:</label>
-                    <select id="per_page" name="per_page" class="form-select form-select-sm" onchange="this.form.submit()">
+                    <label class="form-label m-0 me-1 small text-muted">Oldalméret:</label>
+                    <select name="per_page" class="per_page form-select form-select-sm" onchange="this.form.submit()">
                         @foreach($allowed as $opt)
                             <option value="{{ $opt }}" @selected($currentPerPage === (int) $opt)>{{ $opt }}</option>
                         @endforeach

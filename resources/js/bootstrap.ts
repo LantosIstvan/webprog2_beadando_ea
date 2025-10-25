@@ -3,6 +3,10 @@ import 'bootstrap';
 import Swiper from 'swiper';
 import type { SwiperOptions } from 'swiper/types';
 import { Navigation, Pagination, Thumbs, EffectFade } from 'swiper/modules';
+// Chocolat lightbox
+import Chocolat from 'chocolat';
+// Jarallax
+import { jarallax } from 'jarallax';
 // Chart.js: https://www.chartjs.org/docs/latest/getting-started/integration.html
 import Chart from 'chart.js/auto';
 import { getRelativePosition } from 'chart.js/helpers';
@@ -10,6 +14,17 @@ import { getRelativePosition } from 'chart.js/helpers';
 // Utils
 const $$ = (sel: string, ctx: Document | Element = document): HTMLElement[] =>
     Array.from(ctx.querySelectorAll(sel));
+
+// Chocolat
+function initChocolat(): void {
+    const links = document.querySelectorAll('.image-link');
+    if (links.length) {
+        Chocolat(links, {
+            imageSize: 'contain',
+            loop: true,
+        });
+    }
+}
 
 // Swiper
 function initSwiper(): void {
@@ -95,6 +110,15 @@ function initSwiper(): void {
     }
 }
 
+// Jarallax
+function initJarallax(): void {
+    const j1 = document.querySelectorAll('.jarallax');
+    const j2 = document.querySelectorAll('.jarallax-keep-img');
+
+    if (j1.length) jarallax(j1);
+    if (j2.length) jarallax(j2, { keepImg: true });
+}
+
 // Chart.js
 function initChartJs(): void {
     // TODO
@@ -103,5 +127,7 @@ function initChartJs(): void {
 // Initializálás
 document.addEventListener('DOMContentLoaded', () => {
     initSwiper();
+    initJarallax();
+    initChocolat();
     initChartJs();
 });

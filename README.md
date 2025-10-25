@@ -6,9 +6,10 @@
 - https://themewagon.com/themes/foodmart/
 - https://themewagon.com/themes/free-bootstrap-5-html5-organic-food-website-template-foody/
 
-**Választott téma weboldala:**
-- **https://themewagon.com/themes/organic/**
+**Választott téma weboldalai:**
+- https://themewagon.com/themes/organic/
 - https://templatesjungle.com/downloads/organic-fruit-and-vegetable-store-bootstrap-5-html-css-template/
+- Aloldalak kódja is elérhető itt: **https://demo.templatesjungle.com/organic/index.html**
 
 **Lehetséges adatbázisok választás előtt:**
 - 1-14-Cukrászda-3 táblás
