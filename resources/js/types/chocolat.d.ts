@@ -1,14 +1,16 @@
 declare module 'chocolat' {
     /**
-     * A Chocolat.js beállításait leíró interfész.
-     * A teljes listáért lásd a Chocolat.js dokumentációját.
+     * A Chocolat.js beállításait leíró interfész (magad uram, ha gyárilag nincs...).
+     * A teljes listáért lásd a Chocolat.js dokumentációját:
+     * https://chocolat.gitbook.io/chocolat/options
      */
     interface ChocolatOptions {
-        imageSize?: 'contain' | 'cover' | 'default';
+        container?: HTMLElement | string | Window;
+        imageSize?: 'scale-down' | 'contain' | 'native' | 'cover';
         loop?: boolean;
         fullScreen?: boolean;
-        container?: HTMLElement | string;
-        // Itt további opciókat is megadhatsz a dokumentáció alapján.
+        // Itt további opciókat is megadhatsz a dokumentáció alapján,
+        // de a mi oldalunk működéséhez ezek elegendőek.
     }
 
     /**
