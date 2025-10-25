@@ -8,7 +8,7 @@
             <p class="fs-4">Egy falat természet minden napra.</p>
             <div class="d-flex gap-3">
                 <a href="#akcios-termekek" class="btn btn-primary text-uppercase fs-6 rounded-pill px-4 py-3 mt-3">Vásárlás indítása</a>
-                <a href="{{ route('kapcsolat') }}" class="btn btn-dark text-uppercase fs-6 rounded-pill px-4 py-3 mt-3">Csatlakozz most</a>
+                <a href="#uzenjen-nekunk" class="btn btn-dark text-uppercase fs-6 rounded-pill px-4 py-3 mt-3">Üzenj nekünk</a>
             </div>
             <div class="row my-5">
                 <div class="col">
@@ -84,81 +84,6 @@
         </div>
     </section>
 
-    {{-- <section class="py-5 overflow-hidden">
-        <div class="container-lg">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="section-header d-flex flex-wrap justify-content-between mb-5">
-                        <h2 class="section-title">Kategóriák</h2>
-                        <div class="d-flex align-items-center">
-                            <a href="{{ route('fooldal') }}" class="btn btn-primary me-2">Összes</a>
-                            <div class="swiper-buttons">
-                                <button class="swiper-prev category-carousel-prev btn btn-yellow">❮</button>
-                                <button class="swiper-next category-carousel-next btn btn-yellow">❯</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="category-carousel swiper">
-                        <div class="swiper-wrapper">
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-1.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Fruits & Veges</h4>
-                            </a>
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-2.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Breads & Sweets</h4>
-                            </a>
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-3.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Fruits & Veges</h4>
-                            </a>
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-4.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Beverages</h4>
-                            </a>
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-5.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Meat Products</h4>
-                            </a>
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-6.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Breads</h4>
-                            </a>
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-7.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Fruits & Veges</h4>
-                            </a>
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-8.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Breads & Sweets</h4>
-                            </a>
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-1.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Fruits & Veges</h4>
-                            </a>
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-1.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Beverages</h4>
-                            </a>
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-1.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Meat Products</h4>
-                            </a>
-                            <a href="category.html" class="nav-link swiper-slide text-center">
-                                <img src="images/category-thumb-1.jpg" class="rounded-circle" alt="Category Thumbnail">
-                                <h4 class="fs-6 mt-3 fw-normal category-title">Breads</h4>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> --}}
-
     <section class="py-5 pb-5">
         <div class="container-lg">
 
@@ -232,8 +157,6 @@
         </div>
     </section>
 
-
-
     <section class="py-3">
         <div class="container-lg">
         <div class="row">
@@ -279,82 +202,6 @@
         </div>
     </section>
 
-    {{-- <section id="latest-blog" class="pb-4">
-        <div class="container-lg">
-        <div class="row">
-            <div class="section-header d-flex align-items-center justify-content-between my-4">
-            <h2 class="section-title">Legfrissebb blog-ok</h2>
-            <a href="#" class="btn btn-primary">Továbbiak</a>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4">
-            <article class="post-item card border-0 shadow-sm p-3">
-                <div class="image-holder zoom-effect">
-                <a href="#">
-                    <img src="images/post-thumbnail-1.jpg" alt="post" class="card-img-top">
-                </a>
-                </div>
-                <div class="card-body">
-                <div class="post-meta d-flex text-uppercase gap-3 my-2 align-items-center">
-                    <div class="meta-date"><svg width="16" height="16"><use xlink:href="#calendar"></use></svg>22 Aug 2021</div>
-                    <div class="meta-categories"><svg width="16" height="16"><use xlink:href="#category"></use></svg>tips & tricks</div>
-                </div>
-                <div class="post-header">
-                    <h3 class="post-title">
-                    <a href="#" class="text-decoration-none">Top 10 casual look ideas to dress up your kids</a>
-                    </h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipi elit. Aliquet eleifend viverra enim tincidunt donec quam. A in arcu, hendrerit neque dolor morbi...</p>
-                </div>
-                </div>
-            </article>
-            </div>
-            <div class="col-md-4">
-            <article class="post-item card border-0 shadow-sm p-3">
-                <div class="image-holder zoom-effect">
-                <a href="#">
-                    <img src="images/post-thumbnail-2.jpg" alt="post" class="card-img-top">
-                </a>
-                </div>
-                <div class="card-body">
-                <div class="post-meta d-flex text-uppercase gap-3 my-2 align-items-center">
-                    <div class="meta-date"><svg width="16" height="16"><use xlink:href="#calendar"></use></svg>25 Aug 2021</div>
-                    <div class="meta-categories"><svg width="16" height="16"><use xlink:href="#category"></use></svg>trending</div>
-                </div>
-                <div class="post-header">
-                    <h3 class="post-title">
-                    <a href="#" class="text-decoration-none">Latest trends of wearing street wears supremely</a>
-                    </h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipi elit. Aliquet eleifend viverra enim tincidunt donec quam. A in arcu, hendrerit neque dolor morbi...</p>
-                </div>
-                </div>
-            </article>
-            </div>
-            <div class="col-md-4">
-            <article class="post-item card border-0 shadow-sm p-3">
-                <div class="image-holder zoom-effect">
-                <a href="#">
-                    <img src="images/post-thumbnail-3.jpg" alt="post" class="card-img-top">
-                </a>
-                </div>
-                <div class="card-body">
-                <div class="post-meta d-flex text-uppercase gap-3 my-2 align-items-center">
-                    <div class="meta-date"><svg width="16" height="16"><use xlink:href="#calendar"></use></svg>28 Aug 2021</div>
-                    <div class="meta-categories"><svg width="16" height="16"><use xlink:href="#category"></use></svg>inspiration</div>
-                </div>
-                <div class="post-header">
-                    <h3 class="post-title">
-                    <a href="#" class="text-decoration-none">10 Different Types of comfortable clothes ideas for women</a>
-                    </h3>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipi elit. Aliquet eleifend viverra enim tincidunt donec quam. A in arcu, hendrerit neque dolor morbi...</p>
-                </div>
-                </div>
-            </article>
-            </div>
-        </div>
-        </div>
-    </section> --}}
-
     <section class="pb-4 my-4">
         <div class="container-lg">
 
@@ -379,7 +226,7 @@
         </div>
     </section>
 
-    <section>
+    <section id="uzenjen-nekunk">
         <div class="container-lg">
         <div class="bg-secondary text-light py-5 my-5" style="background: url('images/banner-newsletter.jpg') no-repeat; background-size: cover;">
         <div class="container">
