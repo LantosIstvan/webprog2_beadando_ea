@@ -8,15 +8,8 @@ use Illuminate\Contracts\View\View;
 
 class AdatbazisController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index(Request $request): View
     {
-        // $products = Product::all();
-        // $title = 'Adatbázis menü';
-        // return view("adatbazis", compact('products', 'title'));
-
         $title = 'Adatbázis menü';
         $perPage = $request->attributes->get('per_page');
 

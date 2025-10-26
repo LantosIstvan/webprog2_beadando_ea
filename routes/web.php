@@ -31,6 +31,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
 
+    // Órai példa
+    // Route::get('user', function () { return view('user'); })->name("user");
+    // Route::get('admin', 'App\Http\Controllers\AdminController@adminPage');
+
     // Route::get('/admin', fn() => redirect()->route('dashboard'))->name('admin');
     Route::get('/admin', fn() => redirect()->route('fooldal'))->name('admin');
 
