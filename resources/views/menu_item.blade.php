@@ -11,7 +11,7 @@
     <a href="{{ route('uzenetek') }}" class="nav-link">Üzenetek</a>
 </li>
 <li class="nav-item {{ Request::is('diagram*') ? 'active' : '' }}">
-    <a href="{{ route('diagram') }}" class="nav-link">Diagram</a>
+    <a href="{{ route('diagram.index') }}" class="nav-link">Diagram</a>
 </li>
 <li class="nav-item {{ Request::is('crud*') ? 'active' : '' }}">
     <a href="{{ route('crud') }}" class="nav-link">CRUD</a>

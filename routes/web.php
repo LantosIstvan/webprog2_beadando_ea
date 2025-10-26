@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdatbazisController;
+use App\Http\Controllers\DiagramController;
 use App\Http\Controllers\FooldalController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
@@ -19,7 +20,7 @@ Route::middleware('perpage')->group(fn () =>
 
 Route::get('/kapcsolat', fn() => redirect()->route('fooldal'))->name('kapcsolat');
 Route::get('/uzenetek', fn() => redirect()->route('fooldal'))->name('uzenetek');
-Route::get('/diagram', fn() => redirect()->route('fooldal'))->name('diagram');
+Route::get('/diagram',[DiagramController::class, 'index'])->name('diagram.index');
 Route::get('/crud', fn() => redirect()->route('fooldal'))->name('crud');
 
 // React alapú útvonalak

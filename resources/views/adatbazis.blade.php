@@ -19,48 +19,7 @@
                         {{ $products->onEachSide(2)->links() }}
                     </div>
 
-                    {{-- https://getbootstrap.com/docs/5.3/content/tables/ --}}
-                    <div class="table-responsive">
-                        <table class="table table-striped table-bordered border-secondary-subtle">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Cikkszám</th>
-                                    <th scope="col">Termékfotó</th>
-                                    <th scope="col">Név</th>
-                                    <th scope="col">Kategória</th>
-                                    <th scope="col">Mértékegység</th>
-                                    <th scope="col">Mennyiség</th>
-                                    <th scope="col">Egységár</th>
-                                    <th scope="col">Végösszeg</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($products as $product)
-                                    <tr>
-                                        <th scope="row">{{ $product->product_code }}</th>
-                                        <td>
-                                            <img
-                                                src="{{ asset($product->product_pic) }}"
-                                                alt="{{ $product->nev }}"
-                                                class="img-fluid img-thumbnail"
-                                                style="max-width: 100px;"
-                                            >
-                                        </td>
-                                        <td>{{ $product->nev }}</td>
-                                        <td>{{ optional($product->category)->kat_nev }}</td>
-                                        <td>{{ $product->egyseg }}</td>
-                                        <td>{{ optional($product->sale)->mennyiseg }}</td>
-                                        <td>{{ number_format($product->ar, 0, ',', ' ') . ' Ft'}}</td>
-                                        <td>{{ $product->osszeg ? number_format($product->osszeg, 0, ',', ' ') . ' Ft' : '—' }}</td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="7" class="text-center text-muted py-4">Nincs megjeleníthető adat.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
+                    @include('table_item')
 
                     <div class="mt-3">
                         {{ $products->onEachSide(2)->links() }}

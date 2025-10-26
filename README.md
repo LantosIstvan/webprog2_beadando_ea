@@ -121,6 +121,7 @@ php artisan help make:controller
 php artisan make:controller AdatbazisController
 php artisan make:controller FooldalController --resource
 php artisan make:seed UserSeeder
+php artisan make:controller DiagramController --resource
 
 # Oldalankénti rekordok száma
 php artisan make:middleware PaginationPerPage
