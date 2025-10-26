@@ -19,7 +19,7 @@
 
 {{-- Ez csak admin rangú felhasználóknak jelenik meg --}}
 @auth
-    @if (auth()->user()->is_admin == 1)
+    @if (auth()->user()->role == 1)
         <li class="nav-item {{ Request::is('admin*') ? 'active' : '' }}">
             <a href="{{ route('admin') }}" class="nav-link">Admin</a>
         </li>

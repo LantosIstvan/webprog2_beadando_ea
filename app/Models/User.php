@@ -19,6 +19,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
+        'role', // Hozzáadva a role mező
         'name',
         'email',
         'password',

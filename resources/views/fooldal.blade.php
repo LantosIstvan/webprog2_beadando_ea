@@ -5,7 +5,14 @@
         <div class="row">
             <div class="col-lg-6 pt-5 mt-5">
             <h2 class="display-1 ls-1"><span class="fw-bold text-primary">Bio</span> élelmiszerek az <span class="fw-bold">ajtódhoz</span></h2>
-            <p class="fs-4">Egy falat természet minden napra.</p>
+            <p class="fs-4">
+                Üdvözöljük az oldalunkon,
+                @auth
+                    {{ auth()->user()->role == 1 ? 'admin!' : 'regisztrált látogató!' }}
+                @else
+                    látogató!
+                @endauth
+            </p>
             <div class="d-flex gap-3">
                 <a href="#akcios-termekek" class="btn btn-primary text-uppercase fs-6 rounded-pill px-4 py-3 mt-3">Vásárlás indítása</a>
                 <a href="#uzenjen-nekunk" class="btn btn-dark text-uppercase fs-6 rounded-pill px-4 py-3 mt-3">Üzenj nekünk</a>

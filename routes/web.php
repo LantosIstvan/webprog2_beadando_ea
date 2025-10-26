@@ -13,10 +13,8 @@ Route::get('/', [FooldalController::class, 'index'])->name('fooldal.index');
 Route::post('/fooldal',[FooldalController::class, 'store'])->name('fooldal.store');
 Route::get('/fooldal', fn() => redirect('/'))->name('fooldal');
 
-// Route::get('/adatbazis', [AdatbazisController::class, 'index'])->name('adatbazis.index');
 Route::middleware('perpage')->group(fn () =>
-    Route::get('/adatbazis', [AdatbazisController::class, 'index'])
-        ->name('adatbazis.index')
+    Route::get('/adatbazis', [AdatbazisController::class, 'index'])->name('adatbazis.index')
 );
 
 Route::get('/kapcsolat', fn() => redirect()->route('fooldal'))->name('kapcsolat');

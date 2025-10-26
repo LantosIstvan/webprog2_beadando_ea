@@ -83,6 +83,9 @@ composer update
 # Node.js csomagfüggőségek telepítése
 npm install
 
+# SQLite/MySQL adatbázis létrehozása
+php artisan migrate
+
 # Nézetek, útvonalak szerkesztése után ajánlott nagytakarítást végezni
 php artisan optimize:clear
 
@@ -117,6 +120,7 @@ php artisan make:model Sale --migration --seed
 php artisan help make:controller
 php artisan make:controller AdatbazisController
 php artisan make:controller FooldalController --resource
+php artisan make:seed UserSeeder
 
 # Oldalankénti rekordok száma
 php artisan make:middleware PaginationPerPage
@@ -134,9 +138,11 @@ php artisan lang:publish
 # # php artisan lang:publish
 
 php artisan help make:view
+php artisan help make:seed
 php artisan make:view database
 ```
 
 ## Egyéb jegyzetek
 
-- https://laraveldaily.com/post/vs-code-extensions-laravel-php
+- [DBeaver Community: javasolt SQLite menedzser](https://dbeaver.io/download/)
+- [Javasolt VSCode pluginek PHP fejlesztéshez](https://laraveldaily.com/post/vs-code-extensions-laravel-php)
