@@ -47,22 +47,22 @@
                 <h5 class="widget-title">Gyors hivatkozások</h5>
                 <ul class="menu-list list-unstyled">
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">Ajánlatok</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">Ajánlatok</a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">Kedvezménykuponok</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">Kedvezménykuponok</a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">Üzletek</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">Üzletek</a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">Rendelés követése</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">Rendelés követése</a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">Webshop</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">Webshop</a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">Információ</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">Információ</a>
                 </li>
                 </ul>
             </div>
@@ -72,22 +72,22 @@
                 <h5 class="widget-title">Ügyfélszolgálat</h5>
                 <ul class="menu-list list-unstyled">
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">GYIK</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">GYIK</a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">Kapcsolat</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">Kapcsolat</a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">Adatvédelmi tájékoztató</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">Adatvédelmi tájékoztató</a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">Visszaküldés és visszatérítés</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">Visszaküldés és visszatérítés</a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">Sütiszabályzat</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">Sütiszabályzat</a>
                 </li>
                 <li class="menu-item">
-                    <a href="{{ route('fooldal') }}" class="nav-link">Szállítási információk</a>
+                    <a href="{{ route('fooldal.index') }}" class="nav-link">Szállítási információk</a>
                 </li>
                 </ul>
             </div>

@@ -3,7 +3,7 @@
     <section style="background-image: url('images/banner-1.jpg');background-repeat: no-repeat;background-size: cover;">
         <div class="container-lg">
         <div class="row">
-            <div class="col-lg-6 pt-5 mt-5">
+            <div class="col-lg-5 pt-5 mt-5">
             <h2 class="display-1 ls-1"><span class="fw-bold text-primary">Bio</span> élelmiszerek az <span class="fw-bold">ajtódhoz</span></h2>
             <p class="fs-4">
                 Üdvözöljük az oldalunkon,
@@ -186,7 +186,7 @@
                     <div class="content-wrapper text-light">
                     <h3 class="banner-title text-light">Csomagajánlatok</h3>
                     <p>Akár 50% kedvezmény</p>
-                    <a href="{{ route('kapcsolat') }}" class="btn-link text-white">Vásárolj most</a>
+                    <a href="{{ route('kapcsolat.index') }}" class="btn-link text-white">Vásárolj most</a>
                     </div>
                 </div>
                 </div>
@@ -196,7 +196,7 @@
                     <div class="content-wrapper text-light">
                     <h3 class="banner-title text-light">Kedvezménykuponok</h3>
                     <p>Akár 40% kedvezmény</p>
-                    <a href="{{ route('kapcsolat') }}" class="btn-link text-white">Vásárolj most</a>
+                    <a href="{{ route('kapcsolat.index') }}" class="btn-link text-white">Vásárolj most</a>
                     </div>
                 </div>
                 </div>
@@ -219,8 +219,8 @@
                     <h2 class="mt-5">Töltsd Le a {{ config('app.name', 'Laravel') }} Appot</h2>
                     <p>Online rendelés egyszerűen, gyorsan és megbízhatóan</p>
                     <div class="d-flex gap-2 flex-wrap mb-5">
-                        <a href="{{ route('fooldal') }}" title="App store"><img src="images/img-app-store.png" alt="app-store"></a>
-                        <a href="{{ route('fooldal') }}" title="Google Play"><img src="images/img-google-play.png" alt="google-play"></a>
+                        <a href="{{ route('fooldal.index') }}" title="App store"><img src="images/img-app-store.png" alt="app-store"></a>
+                        <a href="{{ route('fooldal.index') }}" title="Google Play"><img src="images/img-google-play.png" alt="google-play"></a>
                     </div>
                 </div>
                 <div class="col-md-5">
@@ -242,7 +242,7 @@
             <div class="section-header">
                 <h2 class="section-title display-5 text-light">Lépjen velünk kapcsolatba</h2>
             </div>
-            <p>Az alábbi űrlap segítségével lépjen velünk kapcsolatba itt vagy a <a href="{{ route('kapcsolat') }}" style="color:#fff;">Kapcsolat</a> oldalon.</p>
+            <p>Az alábbi űrlap segítségével lépjen velünk kapcsolatba itt vagy a <a href="{{ route('kapcsolat.index') }}" style="color:#fff;">Kapcsolat</a> oldalon.</p>
             </div>
             <div class="col-md-5 p-3">
                 @include('form_item')

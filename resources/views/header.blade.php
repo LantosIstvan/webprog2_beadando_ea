@@ -1,7 +1,7 @@
 <div id="siteHeader" class="row align-items-center py-3 border-bottom g-0">
     <!-- LOGÓ -->
     <div class="col-6 col-lg-2 order-1 d-flex gap-3 justify-content-center">
-        <a href="{{ route('fooldal') }}" class="d-inline-flex align-items-center">
+        <a href="{{ route('fooldal.index') }}" class="d-inline-flex align-items-center">
             <img src="{{ asset('images/logo.svg') }}" alt="{{ config('app.name', 'Laravel') }}" class="img-fluid" style="height:41px;width:auto;">
         </a>
     </div>
@@ -30,7 +30,9 @@
                     </li>
                 @else
                     <li><a class="dropdown-item" href="{{ route('login') }}">Bejelentkezés</a></li>
-                    <li><a class="dropdown-item" href="{{ route('register') }}">Regisztráció</a></li>
+                    @if (Route::has('register'))
+                        <li><a class="dropdown-item" href="{{ route('register') }}">Regisztráció</a></li>
+                    @endif
                 @endauth
             </ul>
         </div>
@@ -61,7 +63,9 @@
                 </li>
             @else
                 <li><a class="d-block px-4 py-3 text-decoration-none text-dark" href="{{ route('login') }}">Bejelentkezés</a></li>
-                <li class="border-top"><a class="d-block px-4 py-3 text-decoration-none text-dark" href="{{ route('register') }}">Regisztráció</a></li>
+                @if (Route::has('register'))
+                    <li class="border-top"><a class="d-block px-4 py-3 text-decoration-none text-dark" href="{{ route('register') }}">Regisztráció</a></li>
+                @endif
             @endauth
         </ul>
     </div>

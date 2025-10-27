@@ -4,7 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ config('app.name', 'Laravel') }}</title>
-    @vite(['resources/css/bootstrap.css', 'resources/js/bootstrap.ts'], 'build-bootstrap')
+    @if (file_exists(public_path('build-bootstrap/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/css/bootstrap.css', 'resources/js/bootstrap.ts'], 'build-bootstrap')
+    @endif
 </head>
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
