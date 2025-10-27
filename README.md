@@ -99,6 +99,31 @@ npm start
 
 ----
 
+## Git workflow
+
+Mivel Gitlab-al ellentétben Github-on a Collaborator-oknak is hozzáférése van a master branch-hez, ezért a fejlesztés javasolt saját névreszóló branch-ben, majd a kód átemelése master-be.
+
+```sh
+git branch istvan
+git branch gergo
+
+git fetch origin
+
+git checkout istvan
+git merge origin/master
+git push
+
+git checkout gergo
+git merge origin/master
+git push
+```
+
+Branch-ek:
+- istvan
+- gergo
+
+----
+
 ## Projekt létrehozása során használt parancsok
 
 ```sh
