@@ -17,7 +17,7 @@ export function NavMain({ items = [] }: { items: NavItem[] }) {
             <SidebarMenu>
                 {items.map((item) => (
                     <SidebarMenuItem key={item.title}>
-                        <SidebarMenuButton
+                        {/* <SidebarMenuButton
                             asChild
                             isActive={page.url.startsWith(
                                 resolveUrl(item.href),
@@ -28,6 +28,27 @@ export function NavMain({ items = [] }: { items: NavItem[] }) {
                                 {item.icon && <item.icon />}
                                 <span>{item.title}</span>
                             </Link>
+                        </SidebarMenuButton> */}
+                        {/* Külső hivatkozás átirányításhoz hozzáadva */}
+                        <SidebarMenuButton
+                            asChild
+                            isActive={
+                                !item.external &&
+                                page.url.startsWith(resolveUrl(item.href))
+                            }
+                            tooltip={{ children: item.title }}
+                        >
+                            {item.external ? (
+                                <a href={resolveUrl(item.href)}>
+                                    {item.icon && <item.icon />}
+                                    <span>{item.title}</span>
+                                </a>
+                            ) : (
+                                <Link href={item.href} prefetch>
+                                    {item.icon && <item.icon />}
+                                    <span>{item.title}</span>
+                                </Link>
+                            )}
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 ))}

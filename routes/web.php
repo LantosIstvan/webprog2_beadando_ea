@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\AdatbazisController;
+// use App\Http\Controllers\AdminController;
 use App\Http\Controllers\DiagramController;
 use App\Http\Controllers\FooldalController;
+// use App\Http\Controllers\UzenetekController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 use Inertia\Inertia;
@@ -19,7 +21,6 @@ Route::middleware('perpage')->group(fn () =>
 );
 
 Route::get('/kapcsolat', fn() => redirect()->route('fooldal'))->name('kapcsolat');
-Route::get('/uzenetek', fn() => redirect()->route('fooldal'))->name('uzenetek');
 Route::get('/diagram',[DiagramController::class, 'index'])->name('diagram.index');
 Route::get('/crud', fn() => redirect()->route('fooldal'))->name('crud');
 
@@ -30,12 +31,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
 
-    // Órai példa
-    // Route::get('user', function () { return view('user'); })->name("user");
-    // Route::get('admin', 'App\Http\Controllers\AdminController@adminPage');
+    Route::get('/uzenetek', fn() => redirect()->route('fooldal'))->name('uzenetek.index');
+    // Route::get('/', [UzenetekController::class, 'uzenetek.index'])->name('uzenetek.index');
 
-    // Route::get('/admin', fn() => redirect()->route('dashboard'))->name('admin');
-    Route::get('/admin', fn() => redirect()->route('fooldal'))->name('admin');
+    Route::get('/admin', fn() => redirect()->route('fooldal'))->name('admin.index');
+    // Route::get('/', [AdminController::class, 'admin.index'])->name('admin.index');
 
     require __DIR__.'/settings.php';
 });
