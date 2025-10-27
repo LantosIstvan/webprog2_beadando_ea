@@ -111,10 +111,16 @@ git fetch origin
 
 git checkout istvan
 git merge origin/master
+# Branch létrehozásakor
+git push --set-upstream origin istvan
+# Sima push-nal
 git push
 
 git checkout gergo
 git merge origin/master
+# Branch létrehozásakor
+git push --set-upstream origin gergo
+# Sima push-nal
 git push
 ```
 
