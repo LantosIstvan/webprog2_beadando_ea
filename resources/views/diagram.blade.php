@@ -22,10 +22,7 @@
                     <div class="card shadow-sm border-0">
                         <div class="card-body">
                             <div class="d-flex align-items-center justify-content-between mb-3">
-                                <h2 class="h5 m-0">Bevétel és eladott mennyiség</h2>
-                                <small class="text-muted">
-                                    Top {{ count($diagramPayload['labels'] ?? []) }} termék
-                                </small>
+                                <h2 class="h5 m-0">Bevételek a legnagyobb mennyiségekben értékesített termékeknél</h2>
                             </div>
                             <div style="height: 360px">
                                 <canvas id="revenueChart" height="160"></canvas>

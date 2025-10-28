@@ -8,8 +8,6 @@ import Chocolat from 'chocolat';
 // Jarallax
 import { jarallax } from 'jarallax';
 // Chart.js: https://www.chartjs.org/docs/latest/getting-started/integration.html
-// import Chart from 'chart.js/auto';,
-// import { getRelativePosition } from 'chart.js/helpers';
 import { Chart, ChartData, ChartOptions, registerables } from 'chart.js';
 
 // Chart.js komponensek regisztrálása
@@ -128,7 +126,6 @@ function initJarallax(): void {
 type DiagramPayload = {
     labels: string[];
     revenues: number[];
-    quantities: number[];
 };
 
 function readDiagramPayload(): DiagramPayload | null {
@@ -150,7 +147,7 @@ function initChartJs(): void {
 
     if (!payload || !canvas) return; // nincs diagram ezen az oldalon
 
-    const data: ChartData<'bar' | 'line'> = {
+    const data: ChartData<'bar'> = {
         labels: payload.labels,
         datasets: [
             {
@@ -158,37 +155,24 @@ function initChartJs(): void {
                 label: 'Bevétel (Ft)',
                 data: payload.revenues,
                 backgroundColor: '#69b3a2',
+                borderColor: '#5aa792',
                 borderWidth: 0,
-                yAxisID: 'y',
-            },
-            {
-                type: 'line',
-                label: 'Mennyiség',
-                data: payload.quantities,
-                borderColor: '#4c78a8',
-                backgroundColor: '#4c78a8',
-                borderWidth: 2,
-                tension: 0.25,
-                fill: false,
-                yAxisID: 'y1',
+                hoverBackgroundColor: '#4c9783',
+                hoverBorderColor: '#3f7a6b',
             },
         ],
     };
 
-    const options: ChartOptions<'bar' | 'line'> = {
+    const options: ChartOptions<'bar'> = {
         responsive: true,
         maintainAspectRatio: false,
-        aspectRatio: 2,
-        interaction: { mode: 'index', intersect: false },
+        interaction: { mode: 'nearest', intersect: true },
         plugins: {
             legend: { display: false },
-            title: { display: true, text: 'Legtöbb termék – Bevétel & mennyiség' },
+            title: { display: true, text: 'Legtöbb termék – Bevétel' },
             tooltip: {
                 callbacks: {
-                    label: (ctx) =>
-                        ctx.datasetIndex === 0
-                            ? ` Bevétel: ${fmtHU(Number(ctx.parsed.y))} Ft`
-                            : ` Mennyiség: ${fmtHU(Number(ctx.parsed.y))}`,
+                    label: (ctx) => ` Bevétel: ${fmtHU(Number(ctx.parsed.y))} Ft`,
                 },
             },
         },
@@ -199,12 +183,6 @@ function initChartJs(): void {
                 title: { display: true, text: 'Bevétel (Ft)' },
                 ticks: { callback: v => fmtHU(Number(v)) },
                 grid: { drawOnChartArea: true },
-            },
-            y1: {
-                position: 'right',
-                title: { display: true, text: `Mennyiség` },
-                ticks: { callback: v => fmtHU(Number(v)) },
-                grid: { drawOnChartArea: false },
             },
         },
     };
