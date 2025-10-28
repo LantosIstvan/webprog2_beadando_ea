@@ -10,15 +10,13 @@ return new class extends Migration
     {
         Schema::create('ELADAS', function (Blueprint $table) {
             // primary() nem autoIncrement(), mert nem minden ARU-nak van mennyisége
-            // $table->unsignedInteger('aru_kod')->primary();
-            $table->integer('aru_kod')->primary();
+            $table->unsignedBigInteger('aru_kod')->primary();
             $table->integer('mennyiseg');
             $table->timestamps();
 
-            // TODO: ne lehessen törölni egy ARU-t, ha vannak hozzá tartozó ELADAS-ok
             $table->foreign('aru_kod')
                 ->references('aru_kod')->on('ARU')
-                ->cascadeOnDelete();
+                ->restrictOnDelete();
         });
     }
 

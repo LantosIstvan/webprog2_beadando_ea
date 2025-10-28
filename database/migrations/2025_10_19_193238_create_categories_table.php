@@ -12,7 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('KATEGORIA', function (Blueprint $table) {
-            // $table->unsignedInteger('kat_kod')->primary()->autoIncrement();
             $table->id('kat_kod');
             $table->string('kat_nev');
             $table->timestamps();
