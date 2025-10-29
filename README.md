@@ -154,6 +154,8 @@ php artisan make:controller FooldalController --resource
 php artisan make:seed UserSeeder
 php artisan make:controller DiagramController --resource
 
+php artisan make:controller KapcsolatController --resource
+
 # Oldalankénti rekordok száma
 php artisan make:middleware PaginationPerPage
 # Pagination testreszabása
