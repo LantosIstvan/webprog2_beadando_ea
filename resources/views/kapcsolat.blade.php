@@ -23,11 +23,11 @@
                                     <p>6000 Kecskemét, Izsáki út 10.</p>
                                 </div>
                                 <div class="contact-number">
-                                    <p><a href="#">+36 76 123 1234</a></p>
-                                    <p><a href="#">+36 76 123 1235</a></p>
+                                    <p><a href="tel:#">+36 76 123 1234</a></p>
+                                    <p><a href="tel:#">+36 76 123 1235</a></p>
                                 </div>
                                 <div class="email-address">
-                                    <p><a href="#">iroda@domain.com</a></p>
+                                    <p><a href="mailto:#">iroda@domain.com</a></p>
                                 </div>
                             </div>
                         </div>
@@ -38,11 +38,11 @@
                                     <p>6000 Kecskemét, Izsáki út 10.</p>
                                 </div>
                                 <div class="contact-number">
-                                    <p><a href="#">+36 76 123 1236</a></p>
-                                    <p><a href="#">+36 76 123 1237</a></p>
+                                    <p><a href="tel:#">+36 76 123 1236</a></p>
+                                    <p><a href="tel:#">+36 76 123 1237</a></p>
                                 </div>
                                 <div class="email-address">
-                                    <p><a href="#">ceo@domain.com</a></p>
+                                    <p><a href="mailto:#">ceo@domain.com</a></p>
                                 </div>
                             </div>
                         </div>
