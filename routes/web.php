@@ -4,6 +4,7 @@ use App\Http\Controllers\AdatbazisController;
 // use App\Http\Controllers\AdminController;
 use App\Http\Controllers\DiagramController;
 use App\Http\Controllers\FooldalController;
+use App\Http\Controllers\KapcsolatController;
 // use App\Http\Controllers\UzenetekController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
@@ -13,14 +14,15 @@ use Laravel\Fortify\Features;
 // Blade alapú útvonalak
 
 Route::get('/', [FooldalController::class, 'index'])->name('fooldal.index');
-Route::post('/',[FooldalController::class, 'store'])->name('fooldal.store');
+Route::post('/',[KapcsolatController::class, 'store'])->name('kapcsolat.store');
 Route::get('/fooldal', fn() => redirect('/'))->name('fooldal'); // React miatt
 
 Route::middleware('perpage')->group(fn () =>
     Route::get('/adatbazis', [AdatbazisController::class, 'index'])->name('adatbazis.index')
 );
 
-Route::get('/kapcsolat', fn() => redirect()->route('fooldal.index'))->name('kapcsolat.index');
+Route::get('/kapcsolat', [KapcsolatController::class, 'index'])->name('kapcsolat.index');
+Route::post('/kapcsolat',[KapcsolatController::class, 'store'])->name('kapcsolat.store');
 Route::get('/diagram',[DiagramController::class, 'index'])->name('diagram.index');
 Route::get('/crud', fn() => redirect()->route('fooldal.index'))->name('crud.index');
 
