@@ -155,6 +155,7 @@ php artisan make:seed UserSeeder
 php artisan make:controller DiagramController --resource
 
 php artisan make:controller KapcsolatController --resource
+php artisan make:model Messages --migration --seed
 
 # Oldalankénti rekordok száma
 php artisan make:middleware PaginationPerPage
