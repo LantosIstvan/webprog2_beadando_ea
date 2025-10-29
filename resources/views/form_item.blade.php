@@ -15,7 +15,15 @@
         {{-- Név mező --}}
         <div class="col-md-6">
             <label for="name" class="form-label d-none">Név</label>
-            <input type="text" class="form-control border border-secondary rounded ps-2 py-2 me-3" name="name" id="name" placeholder="Név*" value="{{ old('name') }}">
+            <input
+                type="text"
+                class="form-control border border-secondary rounded ps-2 py-2 me-3"
+                name="name"
+                id="name"
+                placeholder="Név*"
+                value="{{ old('name', auth()->user()->name ?? '') }}"
+                @auth disabled @endauth
+            >
             @error('name')
                 <div class="text-danger small mt-1">{{ $message }}</div>
             @enderror
@@ -24,7 +32,15 @@
         {{-- Email mező --}}
         <div class="col-md-6">
             <label for="email" class="form-label d-none">Email</label>
-            <input type="text" class="form-control border border-secondary rounded ps-2 py-2 me-3" name="email" id="email" placeholder="Email*" value="{{ old('email') }}">
+            <input
+                type="text"
+                class="form-control border border-secondary rounded ps-2 py-2 me-3"
+                name="email"
+                id="email"
+                placeholder="Email*"
+                value="{{ old('email', auth()->user()->email ?? '') }}"
+                @auth disabled @endauth
+            >
             @error('email')
                 <div class="text-danger small mt-1">{{ $message }}</div>
             @enderror
