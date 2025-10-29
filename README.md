@@ -157,6 +157,7 @@ php artisan make:controller DiagramController --resource
 php artisan make:controller KapcsolatController --resource
 php artisan make:model Messages --migration --seed
 php artisan make:controller UzenetekController --resource
+php artisan make:controller AdminController --resource
 
 # Oldalankénti rekordok száma
 php artisan make:middleware PaginationPerPage
