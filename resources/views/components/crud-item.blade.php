@@ -21,7 +21,7 @@
                         @if($isEdit)
                             <div class="mb-3">
                                 <label class="form-label">Árukód</label>
-                                <input type="text" value="{{ $product->aru_kod ?? $product->getKey() }}" class="form-control" readonly disabled>
+                                <input type="text" value="{{ $product->aru_kod ?? $product->getKey() }}" class="form-control border border-secondary rounded ps-2 py-2 me-3" readonly disabled>
                             </div>
                         @else
                             <div class="mb-3">
@@ -32,23 +32,27 @@
 
                         <div class="mb-3">
                             <label class="form-label">Név</label>
-                            <input type="text" name="nev" value="{{ old('nev', $product->nev ?? '') }}" class="form-control" required>
+                            <input type="text" name="nev" value="{{ old('nev', $product->nev ?? '') }}" class="form-control border border-secondary rounded ps-2 py-2 me-3" required>
                             @error('nev') <div class="text-danger small">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Kategória (kat_kod)</label>
-                            <input type="text" name="kat_kod" value="{{ old('kat_kod', $product->kat_kod ?? '') }}" class="form-control">
+                            <input type="text" name="kat_kod" value="{{ old('kat_kod', $product->kat_kod ?? '') }}" class="form-control border border-secondary rounded ps-2 py-2 me-3">
+                            @error('kat_kod') <div class="text-danger small">{{ $message }}</div> @enderror
+                            @if(session('failed'))
+                                <div class="text-danger small">{{ session('failed') }}</div>
+                            @endif
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Mértékegység</label>
-                            <input type="text" name="egyseg" value="{{ old('egyseg', $product->egyseg ?? '') }}" class="form-control">
+                            <input type="text" name="egyseg" value="{{ old('egyseg', $product->egyseg ?? '') }}" class="form-control border border-secondary rounded ps-2 py-2 me-3">
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Egységár (Ft)</label>
-                            <input type="number" name="ar" value="{{ old('ar', $product->ar ?? '') }}" class="form-control" step="1">
+                            <input type="number" name="ar" value="{{ old('ar', $product->ar ?? '') }}" class="form-control border border-secondary rounded ps-2 py-2 me-3" step="1">
                             @error('ar') <div class="text-danger small">{{ $message }}</div> @enderror
                         </div>
 

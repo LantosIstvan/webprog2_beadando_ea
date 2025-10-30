@@ -40,7 +40,7 @@
                     @endif
                     <td>{{ $product->egyseg }}</td>
                     @if(request()->routeIs('adatbazis.*'))
-                        <td>{{ optional($product->sale)->mennyiseg }}</td>
+                        <td>{{ optional($product->sale)->mennyiseg ? optional($product->sale)->mennyiseg : '—' }}</td>
                     @endif
                     <td>{{ number_format($product->ar, 0, ',', ' ') . ' Ft'}}</td>
                     @if(request()->routeIs('adatbazis.*'))

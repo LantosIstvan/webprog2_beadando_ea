@@ -33,6 +33,22 @@ class Product extends Model
     }
 
     /**
+     * Biztosítja, hogy a kapcsolódó eladási sorok a termék törlése előtt törlődjenek.
+     * Ez megakadályozza a külső kulcs megszorítás miatti hibát, amikor az ELADAS az ARU táblára hivatkozik.
+     *
+     * @return void
+     */
+    protected static function booted(): void
+    {
+        static::deleting(function (Product $product) {
+            // Ha létezik ELADAS.mennyiseg ehhez a termékhez, először töröljük azt
+            if ($product->sale()->exists()) {
+                $product->sale()->delete();
+            }
+        });
+    }
+
+    /**
      * Kiszámolja a termék összegét a mennyiség és az ár alapján.
      *
      * Ez egy "accessor", ami létrehoz egy virtuális 'osszeg' attribútumot a modellen.
@@ -44,17 +60,17 @@ class Product extends Model
     public function getOsszegAttribute(): ?string
     {
         $qty = optional($this->sale)->mennyiseg; // lehet null
-        $price = $this->ar; // most integer
+        $price = $this->ar;
 
         if ($qty === null || $price === null) {
             return null;
         }
 
+        // visszaadjuk a szorzatot (ha szükséges, formázható tovább)
         if (function_exists('bcmul')) {
-            // visszaadjuk a szorzatot (ha szükséges, formázható tovább)
             return bcmul((string) $qty, (string) $price, 2);
         }
-        return number_format(((float) $qty * (float) $price), 2, '.', '');
+        return number_format($qty * $price, 2, '.', '');
     }
 
     /**

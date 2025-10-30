@@ -7,6 +7,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Database\QueryException;
 
 class CrudController extends Controller
 {
@@ -15,11 +16,10 @@ class CrudController extends Controller
      */
     public function index(Request $request): View
     {
-        $title = 'CRUD menü';
+        $title = 'CRUD menü | ÁRU tábla listázása';
         $perPage = $request->attributes->get('per_page');
 
         $products = Product::query()
-            ->with(['category:kat_kod,kat_nev','sale:aru_kod,mennyiseg'])
             ->orderBy('nev')
             ->paginate($perPage)
             ->appends(['per_page' => $perPage]);
@@ -43,13 +43,19 @@ class CrudController extends Controller
     {
         $data = $request->validate([
              'nev' => 'required|string|max:255',
-             'kat_kod' => 'nullable|string|max:50',
+             'kat_kod' => 'nullable|integer|exists:KATEGORIA,kat_kod',
              'egyseg' => 'nullable|string|max:20',
              'ar' => 'nullable|integer',
         ]);
 
         // Ne állítsuk be 'aru_kod'-ot a request alapján
-        $product = Product::create($data);
+        try {
+            $product = Product::create($data);
+        } catch (QueryException $e) {
+            // Idegen kulcs hiba (vagy más DB probléma) esetén barátságos üzenet visszaadása
+            return back()->withInput()->with("failed", "Hiba! A megadott kategória nem létezik.");
+        }
+
         if($product)
             return redirect()->route('crud.index')->with("success", "Siker! Áru létrehozva.");
         else
@@ -72,7 +78,7 @@ class CrudController extends Controller
     {
         $data = $request->validate([
              'nev' => 'required|string|max:255',
-             'kat_kod' => 'nullable|string|max:50',
+             'kat_kod' => 'nullable|integer|exists:KATEGORIA,kat_kod',
              'egyseg' => 'nullable|string|max:20',
              'ar' => 'nullable|integer',
         ]);
@@ -82,6 +88,7 @@ class CrudController extends Controller
         $dataToUpdate = Arr::except($data, ['aru_kod']);
 
         $updated = $product->update($dataToUpdate);
+
         if($updated)
             return redirect()->route('crud.index')->with("success", "Siker! Áru frissítve.");
         else
