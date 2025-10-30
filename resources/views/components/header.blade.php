@@ -41,7 +41,7 @@
         <!-- FŐ MENÜ -->
         <div class="col-12 col-lg-9 order-3 order-lg-2">
             <ul class="navbar-nav list-unstyled d-flex flex-row gap-3 gap-lg-5 justify-content-center flex-wrap align-items-center mb-0 fw-bold text-uppercase text-dark">
-                @include('menu_item')
+                @include('components.navigation')
             </ul>
         </div>
     </div>

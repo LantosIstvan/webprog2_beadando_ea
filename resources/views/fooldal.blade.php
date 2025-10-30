@@ -256,7 +256,7 @@
             <p>Az alábbi űrlap segítségével lépjen velünk kapcsolatba itt vagy a <a href="{{ route('kapcsolat.index') }}" style="color:#fff;">Kapcsolat</a> oldalon.</p>
             </div>
             <div class="col-md-5 p-3">
-                @include('form_item')
+                @include('components.contact-form')
             </div>
         </div>
         </div>

@@ -311,13 +311,13 @@
     </svg>
 
     <header>
-        @include('header')
+        @include('components.header')
     </header>
 
     {{ $slot }}
 
     <footer class="pt-5">
-        @include('footer')
+        @include('components.footer')
     </footer>
 </body>
 </html>

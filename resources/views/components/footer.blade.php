@@ -38,7 +38,7 @@
             <div class="footer-menu">
                 <h5 class="widget-title">{{ config('app.name', 'Laravel') }}</h5>
                 <ul class="menu-list list-unstyled">
-                    @include('menu_item')
+                    @include('components.navigation')
                 </ul>
             </div>
         </div>
