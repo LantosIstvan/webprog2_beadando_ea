@@ -94,6 +94,17 @@
     <section class="py-5 pb-5">
         <div class="container-lg">
 
+            {{-- IsAdmin middleware ha hibát dob, ide jön --}}
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    @if(session('error'))
+                        <div class="alert alert-danger text-center my-4" role="alert">
+                            {{ session('error') }}
+                        </div>
+                    @endif
+                </div>
+            </div>
+
             <div class="row">
                 <div class="col-md-12">
                 <div class="section-header d-flex flex-wrap justify-content-between my-4">

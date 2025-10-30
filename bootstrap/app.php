@@ -8,6 +8,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 
 // Saját middleware-ok
+use App\Http\Middleware\IsAdmin;
 use App\Http\Middleware\PaginationPerPage;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -28,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Saját middleware-ok
         $middleware->alias([
             'perpage' => PaginationPerPage::class,
+            'admin'   => IsAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
