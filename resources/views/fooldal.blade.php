@@ -97,9 +97,9 @@
             {{-- IsAdmin middleware ha hibát dob, ide jön --}}
             <div class="row justify-content-center">
                 <div class="col-12">
-                    @if(session('error'))
+                    @if(session('is_admin_error'))
                         <div class="alert alert-danger text-center my-4" role="alert">
-                            {{ session('error') }}
+                            {{ session('is_admin_error') }}
                         </div>
                     @endif
                 </div>
