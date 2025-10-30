@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdatbazisController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CrudController;
 use App\Http\Controllers\DiagramController;
 use App\Http\Controllers\FooldalController;
 use App\Http\Controllers\KapcsolatController;
@@ -13,17 +14,24 @@ use Laravel\Fortify\Features;
 
 Route::get('/', [FooldalController::class, 'index'])->name('fooldal.index');
 Route::post('/',[KapcsolatController::class, 'store'])->name('kapcsolat.store');
-Route::get('/fooldal', fn() => redirect('/'))->name('fooldal'); // React miatt
+Route::get('/fooldal', fn() => redirect('/'))->name('fooldal'); // React átirányítás miatt
 Route::get('/kapcsolat', [KapcsolatController::class, 'index'])->name('kapcsolat.index');
 Route::post('/kapcsolat',[KapcsolatController::class, 'store'])->name('kapcsolat.store');
 Route::get('/diagram',[DiagramController::class, 'index'])->name('diagram.index');
 Route::middleware('perpage')->group(function() {
     Route::get('/adatbazis', [AdatbazisController::class, 'index'])->name('adatbazis.index');
-    Route::get('/crud', fn() => redirect()->route('fooldal.index'))->name('crud.index');
+    // CRUD útvonalak
+    Route::get('/crud',[CrudController::class, 'index'])->name('crud.index');
+    Route::get('/crud/create',[CrudController::class, 'create'])->name('crud.create');
+    Route::post('/crud',[CrudController::class, 'store'])->name('crud.store');
+    // Route::get('/crud/{product}',[CrudController::class, 'show'])->name('crud.show');
+    Route::get('/crud/{product}/edit',[CrudController::class, 'edit'])->name('crud.edit');
+    Route::put('/crud/{product}',[CrudController::class, 'update'])->name('crud.update');
+    Route::delete('/crud/{product}',[CrudController::class, 'destroy'])->name('crud.destroy');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    // React alapú útvonal
+    // React útvonal
     Route::get('/dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
@@ -36,7 +44,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         });
     });
 
-    // React alapú útvonal
+    // React útvonal
     require __DIR__.'/settings.php';
 });
 
