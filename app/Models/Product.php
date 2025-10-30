@@ -12,9 +12,9 @@ class Product extends Model
     protected $primaryKey = 'aru_kod';
     protected $fillable = ['kat_kod', 'nev', 'egyseg', 'ar'];
 
-    // Az ár fix 2 tizedesre castolva (stringként adja vissza)
+    // Az ár egész számként (Ft) tárolódik
     protected $casts = [
-        'ar' => 'decimal:2',
+        'ar' => 'integer',
     ];
 
     // toArray()/toJson() esetén is automatikusan megjelenjen
@@ -44,14 +44,15 @@ class Product extends Model
     public function getOsszegAttribute(): ?string
     {
         $qty = optional($this->sale)->mennyiseg; // lehet null
-        $price = $this->ar; // DECIMAL(?,2) javasolt
+        $price = $this->ar; // most integer
 
         if ($qty === null || $price === null) {
             return null;
         }
 
         if (function_exists('bcmul')) {
-            return bcmul((string) $qty, (string) $price, 2); // fix 2 tizedes
+            // visszaadjuk a szorzatot (ha szükséges, formázható tovább)
+            return bcmul((string) $qty, (string) $price, 2);
         }
         return number_format(((float) $qty * (float) $price), 2, '.', '');
     }
@@ -67,22 +68,15 @@ class Product extends Model
         // ha a terméknek valamiért nincs kategóriája.
         $categoryName = optional($this->category)->kat_nev;
 
-        switch ($categoryName) {
-            case 'Húsáru':
-                return 'images/product-thumb-6.png';
-            case 'Zöldség':
-                return 'images/product-thumb-5.png';
-            case 'Tejtermék':
-                return 'images/product-thumb-12.png';
-            case 'Édesség':
-                return 'images/product-thumb-22.png';
-            case 'Tészták':
-                return 'images/product-thumb-17.png';
-            case 'Üditőitalok':
-                return 'images/product-thumb-30.png';
-            default:
-                return 'images/product-thumbnail-4.jpg';
-        }
+        return match ($categoryName) {
+            'Húsáru' => 'images/product-thumb-6.png',
+            'Zöldség' => 'images/product-thumb-5.png',
+            'Tejtermék' => 'images/product-thumb-12.png',
+            'Édesség' => 'images/product-thumb-22.png',
+            'Tészták' => 'images/product-thumb-17.png',
+            'Üditőitalok' => 'images/product-thumb-30.png',
+            default => 'images/product-thumbnail-4.jpg',
+        };
     }
 
     /**

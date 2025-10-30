@@ -3,14 +3,20 @@
     <table class="table table-striped table-bordered border-secondary-subtle">
         <thead>
             <tr>
-                <th scope="col">Cikkszám</th>
+                <th scope="col">{{ request()->routeIs('adatbazis.*') ? "Cikkszám" : "Árukód" }}</th>
                 <th scope="col">Termékfotó</th>
                 <th scope="col">Név</th>
-                <th scope="col">Kategória</th>
+                @if(request()->routeIs('adatbazis.*'))
+                    <th scope="col">Kategória</th>
+                @endif
                 <th scope="col">Mértékegység</th>
-                <th scope="col">Mennyiség</th>
+                @if(request()->routeIs('adatbazis.*'))
+                    <th scope="col">Mennyiség</th>
+                @endif
                 <th scope="col">Egységár</th>
-                <th scope="col">Bevétel</th>
+                @if(request()->routeIs('adatbazis.*'))
+                    <th scope="col">Bevétel</th>
+                @endif
                 @if(request()->routeIs('crud.*'))
                     <th scope="col">Műveletek</th>
                 @endif
@@ -19,7 +25,7 @@
         <tbody>
             @forelse($products as $product)
                 <tr>
-                    <th scope="row">{{ $product->product_code }}</th>
+                    <th scope="row">{{ request()->routeIs('adatbazis.*') ? $product->product_code : $product->getKey() }}</th>
                     <td>
                         <img
                             src="{{ asset($product->product_pic) }}"
@@ -29,11 +35,17 @@
                         >
                     </td>
                     <td>{{ $product->nev }}</td>
-                    <td>{{ optional($product->category)->kat_nev }}</td>
+                    @if(request()->routeIs('adatbazis.*'))
+                        <td>{{ optional($product->category)->kat_nev }}</td>
+                    @endif
                     <td>{{ $product->egyseg }}</td>
-                    <td>{{ optional($product->sale)->mennyiseg }}</td>
+                    @if(request()->routeIs('adatbazis.*'))
+                        <td>{{ optional($product->sale)->mennyiseg }}</td>
+                    @endif
                     <td>{{ number_format($product->ar, 0, ',', ' ') . ' Ft'}}</td>
-                    <td>{{ $product->osszeg ? number_format($product->osszeg, 0, ',', ' ') . ' Ft' : '—' }}</td>
+                    @if(request()->routeIs('adatbazis.*'))
+                        <td>{{ $product->osszeg ? number_format($product->osszeg, 0, ',', ' ') . ' Ft' : '—' }}</td>
+                    @endif
 
                     @if(request()->routeIs('crud.*'))
                         <td class="text-nowrap">
@@ -50,7 +62,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="{{ request()->routeIs('crud.*') ? 9 : 8 }}" class="text-center text-muted py-4">Nincs megjeleníthető adat.</td>
+                    <td colspan="{{ request()->routeIs('crud.*') ? 6 : 8 }}" class="text-center text-muted py-4">Nincs megjeleníthető adat.</td>
                 </tr>
             @endforelse
         </tbody>
